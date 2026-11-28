@@ -13,7 +13,8 @@ One Fabric API update changed 50 observed mod IDs. Here's the player-facing Mark
 - Fabric API 0.116.17+1.21.1 → 0.116.18+1.21.1
 ```
 
-<!-- Replace this screenshot and caption together after validating the full-pack trial. -->
+[Try PackDelta in your browser](https://zynviro.github.io/packdelta/) · [Download the CLI](https://github.com/Zynviro/packdelta/releases/tag/v0.3.0a1)
+
 ![PackDelta HTML report comparing two Fabric API releases](docs/media/report.png)
 
 [Watch the scrolling report](docs/media/report.gif) · [See exactly what was tested](docs/VALIDATION.md)

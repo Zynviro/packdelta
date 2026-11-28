@@ -7,7 +7,7 @@
 | Tested here | Windows/Python 3.13.7: 79 tests passed from source and against the wheel installed by pipx. Both wheel and sdist passed twine check. |
 | Tested here | npm-pinned Pyodide static build, local Chrome: two consecutive comparisons (synthetic demo then real Fabric API archives) rendered offline after initialization. Screenshot and scrolling GIF recorded from the CLI HTML for the real API pair. |
 | Tested only on synthetic data | Four launcher layout tests and an ambiguity test. No live launcher profile was inspected. Markdown grouping and privacy regressions use metadata-only fixtures. |
-| Untested | Minecraft launch, near-capacity browser memory, non-Chrome browsers, hosted Pages, index uploads, new-release Linux/macOS CI and public release process. |
+| Untested | Minecraft launch, near-capacity browser memory, non-Chrome browsers, hosted folder-to-report flow and package-index uploads. |
 
 ## Fabulously Optimized client trial
 
@@ -45,7 +45,7 @@ The published 0.2.0 CI run subsequently passed Linux, Windows, and macOS on Pyth
 
 ## Remaining limits
 
-No complete pack update has been validated against an actual Minecraft launch. Full bundled dependency resolution, dependency overrides, and runtime conflicts remain outside the implementation. The 0.3.0a1 changes await the full CI matrix. No large-pack performance benchmark or exhaustive hostile-archive audit has been completed.
+No complete pack update has been validated against an actual Minecraft launch. Full bundled dependency resolution, dependency overrides, and runtime conflicts remain outside the implementation. [GitHub Actions passed for the alpha commit](https://github.com/Zynviro/packdelta/actions/runs/46191132922). The hosted Pages engine reached Ready and the GitHub prerelease includes the verified wheel and source distribution. No large-pack performance benchmark or exhaustive hostile-archive audit has been completed.
 
 Run the tests after installation with `python -m unittest discover -s tests -t . -v`. The configured CI workflow uses `python -m pip install .` with the default isolated build before running tests. Contributors use the same install command, or `python -m pip install -e .` for editable development. Build tools do not need to be preinstalled. The test suite creates metadata-only archives and needs no Minecraft installation.
 
