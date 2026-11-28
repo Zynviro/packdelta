@@ -1,0 +1,24 @@
+name: Incorrect result or crash
+description: Report a reproducible PackDelta problem
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Command and environment
+      description: Include PackDelta/Python versions, OS, side, and supplied runtime versions. Remove personal paths.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Share small fabric.mod.json examples or generated test cases. Do not upload secrets or whole modpacks.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include the finding code and whether Fabric Loader was also tested.
+    validations:
+      required: true

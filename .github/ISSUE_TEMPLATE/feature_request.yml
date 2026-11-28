@@ -1,0 +1,17 @@
+name: Workflow improvement
+description: Describe a concrete pack-review problem
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to review?
+      description: Explain the task and how you currently handle it.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and useful output
+      description: A small example is more useful than a broad feature list.
+    validations:
+      required: true

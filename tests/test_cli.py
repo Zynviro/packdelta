@@ -1,0 +1,84 @@
+import contextlib
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from packdelta.cli import main
+from packdelta.compare import compare
+from packdelta.render import render_html, render_json, render_text
+from packdelta.scan import scan
+from tests.helpers import instance, write_mod
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.old = instance(self.root / "old")
+        self.new = instance(self.root / "new")
+
+    def run_cli(self, *options):
+        output, errors = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+            code = main([str(self.old), str(self.new), *options])
+        return code, output.getvalue(), errors.getvalue()
+
+    def test_json_is_machine_readable(self):
+        write_mod(self.new)
+        code, output, _ = self.run_cli("--format", "json")
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(output)["mods"][0]["subject"], "example")
+
+    def test_exit_codes(self):
+        write_mod(self.new, depends={"library": "*"})
+        self.assertEqual(self.run_cli()[0], 1)
+        write_mod(self.new, depends={"minecraft": ">=1.20"})
+        self.assertEqual(self.run_cli()[0], 0)
+        self.assertEqual(self.run_cli("--strict")[0], 3)
+        self.assertEqual(self.run_cli("--strict", "--new-minecraft", "1.21")[0], 0)
+
+    def test_output_refuses_overwrite_by_default(self):
+        output = self.root / "report.html"
+        output.write_text("keep this")
+        self.assertEqual(self.run_cli("--output", str(output))[0], 2)
+        self.assertEqual(output.read_text(), "keep this")
+        self.assertEqual(self.run_cli("--output", str(output), "--format", "html", "--force")[0], 0)
+        self.assertIn("<!doctype html>", output.read_text(encoding="utf-8"))
+
+    def test_output_cannot_modify_inputs(self):
+        destination = self.new / "mods" / "report.json"
+        self.assertEqual(self.run_cli("--output", str(destination), "--force")[0], 2)
+        self.assertFalse(destination.exists())
+
+    def test_html_and_terminal_escape_untrusted_text(self):
+        write_mod(self.new, name='<script>alert("hi")</script>\x1b[31m')
+        write_mod(self.old, name="old")
+        report = compare(scan(self.old), scan(self.new))
+        rendered = render_html(report)
+        self.assertNotIn('<script>', rendered)
+        self.assertIn('&lt;script&gt;', rendered)
+        self.assertNotIn("\x1b", render_text(report))
+        self.assertIn("Content-Security-Policy", rendered)
+
+    def test_report_omits_absolute_roots_and_config_values(self):
+        (self.new / "config" / "secret.txt").write_text("super-secret")
+        output = render_json(compare(scan(self.old), scan(self.new)))
+        self.assertNotIn("super-secret", output)
+        self.assertNotIn(str(self.root).replace("\\", "\\\\"), output)
+
+    def test_module_entry_point(self):
+        result = subprocess.run([sys.executable, "-m", "packdelta", "--version"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("PackDelta 0.1.0", result.stdout)
+
+    def test_missing_folder_is_clean_error(self):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            code = main([str(self.root / "missing"), str(self.new)])
+        self.assertEqual(code, 2)
+        self.assertNotIn("Traceback", errors.getvalue())
