@@ -19,8 +19,8 @@ Use the generated sample folders so your recording contains no personal paths, s
    ```
 
 6. Show the summary, requirement change, and finding. Keep the recording under 30 seconds. Add a caption: "Synthetic example; checks declared metadata, not all runtime conflicts."
-7. Export a GIF to `docs/demo.gif` and replace the README placeholder with the Markdown image. Keep it small enough to load quickly; a clear PNG screenshot at `docs/demo.png` is an acceptable alternative.
+7. Export a GIF to `docs/demo.gif` and replace the README screenshot with `![PackDelta demo](docs/demo.gif)`. Keep it small enough to load quickly.
 
 The demo's exit code 1 is intentional. It is the useful result being demonstrated, not a broken installation.
 
-No demo recording is supplied in this repository. The separately supplied `packdelta-demo.html` is a generated report, not a screenshot or evidence of browser layout validation.
+The repository includes actual Chrome screenshots at 1280 px and 390 px viewport widths: `demo-desktop.png` and `demo-mobile.png`. The mod table scrolls horizontally on narrow screens; the page itself does not. No GIF recording is supplied. The separately supplied `packdelta-demo.html`, JSON, and text reports come from the same synthetic example.

@@ -48,6 +48,7 @@ class CheckTests(unittest.TestCase):
         findings = self.findings()
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0].severity, "warning")
+        self.assertEqual(findings[0].message, "example recommends library, which is not installed.")
 
     def test_inactive_mod_is_not_a_provider(self):
         write_mod(self.root, depends={"library": "*"})

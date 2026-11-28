@@ -67,8 +67,9 @@ def check(snapshot: Snapshot) -> list[Finding]:
                 if missing and not positive:
                     continue
                 if missing:
+                    action = "recommends" if relation == "recommends" else "requires"
                     findings.append(Finding(severity, "missing-dependency", mod.id,
-                                            f"{mod.id} {relation} on missing {target}.", evidence))
+                                            f"{mod.id} {action} {target}, which is not installed.", evidence))
                 elif result is None:
                     findings.append(Finding("unknown", "unresolved-dependency", mod.id,
                                             f"Cannot evaluate {relation} on {target}. {detail}", evidence))

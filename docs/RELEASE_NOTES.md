@@ -1,11 +1,15 @@
-# PackDelta 0.1.0 alpha
+# PackDelta 0.2.0 alpha
 
 PackDelta compares two local Fabric instance folders and reports mod changes, dependency declaration changes, config-file hashes, and supported compatibility findings.
 
 - Offline Python CLI with zero runtime dependencies.
 - Text, JSON, and standalone HTML reports.
 - Metadata-based identity, byte hashes, duplicate top-level IDs, and client/server filtering.
-- Explicit unknown findings for incomplete inventories, dependency overrides, and unresolved bundled candidates.
+- Fabric-style prerelease ordering, checked against the Java implementation.
+- Unknown findings for incomplete inventories, dependency overrides, and concrete unresolved dependencies.
+- One informational note for bundled-mod limitations, which does not fail strict mode.
+- JSON schema version 2 adds the `note` severity and a separate note count.
+- Standard pip installation with automatic isolated builds.
 
 Install from the source checkout using the README. This release is not published to PyPI.
 

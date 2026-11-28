@@ -2,20 +2,22 @@
 
 Compare two Fabric instances and see which mods, dependency requirements, and config files changed — without launching Minecraft.
 
-**Status: 0.1.0 alpha.** Python 3.11+. No runtime dependencies, account, network access, or Java installation required. PackDelta reads files; it does not execute mods or change your instances.
+**Status: 0.2.0 alpha.** Python 3.11+. No runtime dependencies, account, network access, or Java installation required. PackDelta reads files; it does not execute mods or change your instances.
 
 Built with AI assistance; reviewed and tested by the author.
 
 ## Demo
 
-**Demo GIF placeholder:** record the commands below, then save the recording as `docs/demo.gif` and replace this paragraph with `![PackDelta demo](docs/demo.gif)`. See [recording instructions](docs/DEMO.md).
+![PackDelta report showing a changed dependency, one error, one warning, and one informational note](docs/demo-desktop.png)
+
+See the [phone-width screenshot](docs/demo-mobile.png) or [recording instructions](docs/DEMO.md) to make a short GIF.
 
 The included example uses fictional, metadata-only JARs. They are not playable mods.
 
 ```text
-PackDelta 0.1.0 | client review
+PackDelta 0.2.0 | client review
 2 mod changes | 1 config changes
-New instance: 1 error, 1 warning, 0 unknown, 0 note
+New instance: 1 error, 1 warning, 0 unknown, 1 note
 
 [updated] maptools
   depends.librarycore: ">=2.0" -> ">=3.0"

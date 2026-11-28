@@ -74,7 +74,7 @@ class CliTests(unittest.TestCase):
     def test_module_entry_point(self):
         result = subprocess.run([sys.executable, "-m", "packdelta", "--version"], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
-        self.assertIn("PackDelta 0.1.0", result.stdout)
+        self.assertIn("PackDelta 0.2.0", result.stdout)
 
     def test_missing_folder_is_clean_error(self):
         errors = io.StringIO()
