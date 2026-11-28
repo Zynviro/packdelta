@@ -1,0 +1,621 @@
+{
+  "reference": "Fabric Loader 0.16.10 VersionPredicate.parse(...).test(Version.parse(...))",
+  "source": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.16.10/fabric-loader-0.16.10.jar",
+  "cases": [
+    {
+      "version": "0.154+26.3",
+      "requirement": "=1.2.3-rc.1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha.beta",
+      "requirement": "<01.02.003-alpha-1",
+      "expected": true
+    },
+    {
+      "version": "26.2-",
+      "requirement": "^1.2.3-alpha.beta",
+      "expected": false
+    },
+    {
+      "version": "0.154+26.3",
+      "requirement": "<01.02.003-1",
+      "expected": true
+    },
+    {
+      "version": "01.02.003-rc.1",
+      "requirement": "<1.2.3-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-0",
+      "requirement": "~1.2.3-rc.1",
+      "expected": true
+    },
+    {
+      "version": "26.1-rc.2",
+      "requirement": "~01.02.003-beta.2",
+      "expected": false
+    },
+    {
+      "version": "26.1-beta.11",
+      "requirement": "=0.6-alpha.beta",
+      "expected": false
+    },
+    {
+      "version": "0-alpha.1",
+      "requirement": "~0-alpha.1",
+      "expected": true
+    },
+    {
+      "version": "26.1-",
+      "requirement": "^1.2.3-beta.1",
+      "expected": false
+    },
+    {
+      "version": "0-alpha.beta",
+      "requirement": "~0.6-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "26.2-rc.1",
+      "requirement": "^26.2-alpha-1",
+      "expected": true
+    },
+    {
+      "version": "0-1",
+      "requirement": "<1.2-01",
+      "expected": true
+    },
+    {
+      "version": "26.2-0",
+      "requirement": "^01.02.003-0",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha",
+      "requirement": "=0.6-alpha",
+      "expected": false
+    },
+    {
+      "version": "01.02.003-alpha-1",
+      "requirement": "=01.02.003-beta.11",
+      "expected": false
+    },
+    {
+      "version": "26.2-01",
+      "requirement": "~0.6-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "26.2-1",
+      "requirement": "<0.6-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-alpha",
+      "requirement": "~0.6-Beta",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-",
+      "requirement": "^1.2",
+      "expected": true
+    },
+    {
+      "version": "1.2.3-alpha-1",
+      "requirement": "^1.2.3-alpha.beta",
+      "expected": true
+    },
+    {
+      "version": "0.6-beta.2",
+      "requirement": "<01.02.003-",
+      "expected": true
+    },
+    {
+      "version": "1.2.3.4-Beta",
+      "requirement": "~1.2-",
+      "expected": true
+    },
+    {
+      "version": "0-beta.11",
+      "requirement": "~1.2.3-1",
+      "expected": false
+    },
+    {
+      "version": "26.1-0",
+      "requirement": "<0.6-beta.11",
+      "expected": false
+    },
+    {
+      "version": "26.1-alpha-1",
+      "requirement": "~26.1-alpha.1",
+      "expected": true
+    },
+    {
+      "version": "1.2.3.4-rc.1",
+      "requirement": "<01.02.003",
+      "expected": false
+    },
+    {
+      "version": "26.2-0",
+      "requirement": "^26.1-9999999999999999999999",
+      "expected": true
+    },
+    {
+      "version": "01.02.003-Beta",
+      "requirement": "=0.6-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-Beta",
+      "requirement": "=26.1-beta.2",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-",
+      "requirement": "^26.2-alpha-1",
+      "expected": false
+    },
+    {
+      "version": "0.6-01",
+      "requirement": ">1.2.3.4-Beta",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-0",
+      "requirement": "<1.2.3.4-01",
+      "expected": true
+    },
+    {
+      "version": "0.6-",
+      "requirement": "^01.02.003-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-01",
+      "requirement": ">0.6-alpha-1",
+      "expected": true
+    },
+    {
+      "version": "26.2-alpha.1",
+      "requirement": "~01.02.003-Beta",
+      "expected": false
+    },
+    {
+      "version": "0-",
+      "requirement": "^26.1-0",
+      "expected": false
+    },
+    {
+      "version": "0.6.0-beta.2+mc1.21.1",
+      "requirement": ">1.2.3.4-beta.2",
+      "expected": false
+    },
+    {
+      "version": "0.6-alpha.beta",
+      "requirement": ">26.1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-beta.2",
+      "requirement": "^1.2-beta.11",
+      "expected": true
+    },
+    {
+      "version": "1.2.3.4-alpha",
+      "requirement": "=1.2.3-beta.1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-01",
+      "requirement": "=1.2-alpha-1",
+      "expected": false
+    },
+    {
+      "version": "0-beta.2",
+      "requirement": "<26.2-0",
+      "expected": true
+    },
+    {
+      "version": "1.2-01",
+      "requirement": "^26.1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha-1",
+      "requirement": "=26.2-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-0",
+      "requirement": "~0-beta.2",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha.1",
+      "requirement": ">1.2.3.4-Beta",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4",
+      "requirement": "^1.2.3.4-01",
+      "expected": true
+    },
+    {
+      "version": "4.0.0-alpha.1",
+      "requirement": "<26.2",
+      "expected": true
+    },
+    {
+      "version": "1.2-9999999999999999999999",
+      "requirement": "^26.1-rc.1",
+      "expected": false
+    },
+    {
+      "version": "26.2-Beta",
+      "requirement": "=0.6-beta.2",
+      "expected": false
+    },
+    {
+      "version": "0-alpha.beta",
+      "requirement": "^1.2.3-beta.2",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-9999999999999999999999",
+      "requirement": "~0.154+26.3",
+      "expected": false
+    },
+    {
+      "version": "0-Beta",
+      "requirement": "=1.2.3.4-beta.2",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-rc.1",
+      "requirement": "^0-beta.2",
+      "expected": false
+    },
+    {
+      "version": "26.1-rc.2",
+      "requirement": "<01.02.003-01",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-alpha",
+      "requirement": "=01.02.003-",
+      "expected": false
+    },
+    {
+      "version": "1.2-alpha-1",
+      "requirement": "^1.2.3-rc.1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha.beta",
+      "requirement": "^1.2.3.4-alpha-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-0",
+      "requirement": ">1.2.3.4-",
+      "expected": true
+    },
+    {
+      "version": "26.1-rc.2",
+      "requirement": "=1.2.3.4-rc.1",
+      "expected": false
+    },
+    {
+      "version": "01.02.003-alpha.beta",
+      "requirement": "<1.2-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "0-beta.11",
+      "requirement": "^01.02.003-rc.1",
+      "expected": false
+    },
+    {
+      "version": "26.2-rc.1",
+      "requirement": "~0.6-alpha",
+      "expected": false
+    },
+    {
+      "version": "0-",
+      "requirement": ">26.2-alpha.beta",
+      "expected": false
+    },
+    {
+      "version": "0.6-alpha-1",
+      "requirement": "^1.2-beta.11",
+      "expected": false
+    },
+    {
+      "version": "0-rc.1",
+      "requirement": "~26.2-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-0",
+      "requirement": "<26.1-9999999999999999999999",
+      "expected": true
+    },
+    {
+      "version": "1.2.3.4-Beta",
+      "requirement": "<1.2.3.4-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-1",
+      "requirement": "<1.2-1",
+      "expected": false
+    },
+    {
+      "version": "26.1-alpha.1",
+      "requirement": "<1.2.3-alpha.1",
+      "expected": false
+    },
+    {
+      "version": "0-9999999999999999999999",
+      "requirement": "<1.2.3.4-Beta",
+      "expected": true
+    },
+    {
+      "version": "1.2-alpha.beta",
+      "requirement": ">01.02.003-",
+      "expected": false
+    },
+    {
+      "version": "26.1-alpha.1",
+      "requirement": "~01.02.003-01",
+      "expected": false
+    },
+    {
+      "version": "0-",
+      "requirement": ">26.2-beta.2",
+      "expected": false
+    },
+    {
+      "version": "1.2.3.4-0",
+      "requirement": "^0.154+26.3",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha.1",
+      "requirement": "^26.2",
+      "expected": false
+    },
+    {
+      "version": "0-alpha.1",
+      "requirement": "~01.02.003-01",
+      "expected": false
+    },
+    {
+      "version": "26.1-alpha.1",
+      "requirement": "=1.2.3-Beta",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha-1",
+      "requirement": ">26.1-beta.2",
+      "expected": false
+    },
+    {
+      "version": "0-",
+      "requirement": "~1.2-",
+      "expected": false
+    },
+    {
+      "version": "1.2-0",
+      "requirement": "<1.2",
+      "expected": true
+    },
+    {
+      "version": "1.2.3.4-0",
+      "requirement": "<0-0",
+      "expected": false
+    },
+    {
+      "version": "26.2",
+      "requirement": "^1.2-alpha",
+      "expected": false
+    },
+    {
+      "version": "0.6-Beta",
+      "requirement": "<26.1-rc.2",
+      "expected": true
+    },
+    {
+      "version": "0-01",
+      "requirement": "=0-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-9999999999999999999999",
+      "requirement": "=1.2-beta.2",
+      "expected": false
+    },
+    {
+      "version": "26.2-alpha",
+      "requirement": "<26.1-alpha",
+      "expected": false
+    },
+    {
+      "version": "26.2-beta.2",
+      "requirement": "=0.6-beta.11",
+      "expected": false
+    },
+    {
+      "version": "0-0",
+      "requirement": ">26.1-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "1.2-alpha.beta",
+      "requirement": "~1.2-alpha-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-alpha.1",
+      "requirement": "<1.2.3-alpha.beta",
+      "expected": true
+    },
+    {
+      "version": "26.1",
+      "requirement": "^1.2.3.4-rc.1",
+      "expected": false
+    },
+    {
+      "version": "26.2-beta.2",
+      "requirement": "=0-01",
+      "expected": false
+    },
+    {
+      "version": "4.0.0-alpha.1",
+      "requirement": ">0-beta.2",
+      "expected": true
+    },
+    {
+      "version": "0.154+26.3",
+      "requirement": ">1.2.3.4-alpha-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-01",
+      "requirement": "<26.1-alpha-1",
+      "expected": true
+    },
+    {
+      "version": "1.2.3-beta.2",
+      "requirement": "<1.2-01",
+      "expected": false
+    },
+    {
+      "version": "0.6-beta.2",
+      "requirement": ">0-1",
+      "expected": true
+    },
+    {
+      "version": "1.2.3-beta.11",
+      "requirement": "~0.6-rc.1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-",
+      "requirement": "<01.02.003-Beta",
+      "expected": true
+    },
+    {
+      "version": "1.2.3.4-alpha-1",
+      "requirement": ">1.2.3.4-Beta",
+      "expected": true
+    },
+    {
+      "version": "1.2.3-beta.2",
+      "requirement": "^1.2.3.4-0",
+      "expected": false
+    },
+    {
+      "version": "26.2-alpha.beta",
+      "requirement": ">1.2.3.4-alpha-1",
+      "expected": true
+    },
+    {
+      "version": "26.2-alpha.beta",
+      "requirement": ">26.1-1",
+      "expected": true
+    },
+    {
+      "version": "26.1-alpha",
+      "requirement": "<1.2-alpha-1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-0",
+      "requirement": "<01.02.003",
+      "expected": true
+    },
+    {
+      "version": "0.6-beta.2",
+      "requirement": "~1.2.3.4-beta.2",
+      "expected": false
+    },
+    {
+      "version": "26.1-alpha.beta",
+      "requirement": "^0.154+26.3",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-rc.1",
+      "requirement": "=26.1-rc.1",
+      "expected": false
+    },
+    {
+      "version": "26.2-",
+      "requirement": "^26.2-alpha",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-01",
+      "requirement": "^1.2-beta.2",
+      "expected": true
+    },
+    {
+      "version": "1.2.3.4-rc.1",
+      "requirement": "~1.2-alpha.beta",
+      "expected": true
+    },
+    {
+      "version": "0-01",
+      "requirement": "~0-alpha",
+      "expected": false
+    },
+    {
+      "version": "0.6-1",
+      "requirement": "=1.2.3.4-alpha.beta",
+      "expected": false
+    },
+    {
+      "version": "01.02.003-Beta",
+      "requirement": "~1.2.3.4-alpha.1",
+      "expected": false
+    },
+    {
+      "version": "1.2.3-beta.1",
+      "requirement": ">26.1-Beta",
+      "expected": false
+    },
+    {
+      "version": "26.2-rc.1",
+      "requirement": "^0-alpha-1",
+      "expected": false
+    },
+    {
+      "version": "0.6-alpha-1",
+      "requirement": "~26.2-alpha.1",
+      "expected": false
+    },
+    {
+      "version": "0-Beta",
+      "requirement": "^26.1-9999999999999999999999",
+      "expected": false
+    },
+    {
+      "version": "0.6.0-beta.2+mc1.21.1",
+      "requirement": ">=0.6.0-beta.1 <0.6.0",
+      "expected": true
+    },
+    {
+      "version": "0.6.0-beta.2+mc1.21.1",
+      "requirement": ">=0.6.0",
+      "expected": false
+    },
+    {
+      "version": "0.154+26.3",
+      "requirement": "0.154+26.2",
+      "expected": true
+    }
+  ]
+}

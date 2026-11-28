@@ -9,4 +9,4 @@ PackDelta compares two local Fabric instance folders and reports mod changes, de
 
 Install from the source checkout using the README. This release is not published to PyPI.
 
-This is an alpha metadata reviewer, not a guarantee that a pack launches. Full Fabric dependency solving, general prerelease ordering, overrides, and runtime conflict detection are not implemented. See `docs/VALIDATION.md` for tested behavior and remaining limits.
+Prerelease ordering follows Fabric's numeric/text identifier rules and ignores build metadata. This is an alpha metadata reviewer, not a guarantee that a pack launches. Full Fabric dependency solving, overrides, and runtime conflict detection are not implemented. See `docs/VALIDATION.md` for tested behavior and remaining limits.

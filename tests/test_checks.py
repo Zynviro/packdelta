@@ -36,6 +36,13 @@ class CheckTests(unittest.TestCase):
         write_mod(self.root, "library.jar", identity="library", version="2.0")
         self.assertEqual({finding.code for finding in self.findings()}, {"version-mismatch", "declared-conflict"})
 
+    def test_prerelease_provider_is_checked_instead_of_skipped(self):
+        write_mod(self.root, depends={"sodium": ">=0.6.0-beta.1 <0.6.0"})
+        write_mod(self.root, "sodium.jar", identity="sodium", version="0.6.0-beta.2+mc1.21.1")
+        self.assertEqual(self.findings(), [])
+        write_mod(self.root, depends={"sodium": ">=0.6.0"})
+        self.assertEqual([finding.code for finding in self.findings()], ["version-mismatch"])
+
     def test_optional_relations_warn_but_suggests_is_not_enforced(self):
         write_mod(self.root, recommends={"library": "*"}, suggests={"optional": "*"})
         findings = self.findings()

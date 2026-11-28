@@ -118,8 +118,8 @@ Read the [design notes](docs/DESIGN.md) for implementation details. [Validation 
 ## Limits you should know
 
 - Fabric metadata schema 1 only. Forge, NeoForge, Quilt-only metadata, `.mrpack` manifests, modpack downloading, and launcher profile discovery are not implemented.
-- Numeric release versions support `=`, `>`, `>=`, `<`, `<=`, `~`, `^`, trailing numeric wildcards such as `1.21.x`, AND terms separated by spaces, and OR arrays. Build metadata is ignored for numeric comparison. Fabric's `^0.2` accepts `0.8`; npm semantics would differ.
-- Empty prerelease boundaries against numeric releases are supported, including Fabric API's `>=1.21- <1.21.2-`. Other prerelease ranges, snapshot ordering, unusual version syntax, and unequal opaque strings return unknown. An identical literal string can match; `*` matches any observed version. This is a bounded matcher, not Fabric's complete version engine.
+- Numeric core versions, including prereleases, support `=`, `>`, `>=`, `<`, `<=`, `~`, `^`, trailing numeric wildcards such as `1.21.x`, AND terms separated by spaces, and OR arrays. Build metadata is ignored for comparison. Fabric's `^0.2` accepts `0.8`; npm semantics would differ.
+- Prerelease identifiers use Fabric ordering: numeric identifiers compare numerically, numeric sorts below text, and releases sort after their own prereleases. Build metadata is ignored. Empty prerelease boundaries such as `>=1.21- <1.21.2-` are supported. Opaque versions, invalid syntax, and Minecraft snapshot normalization remain limited; see [version matching](docs/VERSIONS.md) for examples and exact unknown cases.
 - Nested JARs are candidates, not necessarily selected mods. Their own dependency checks and references requiring their selection remain unknown. Real Fabric API packs will commonly have this unknown finding.
 - If dependency overrides exist or their absence cannot be established, all dependency checks are skipped. Changes and duplicate top-level IDs are still reported.
 - An incomplete inventory cannot establish a missing mod or removal. Such changes are labeled `not-observed`/`newly-observed` where appropriate.
