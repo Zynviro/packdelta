@@ -1,0 +1,18 @@
+# Try one real Fabric update
+
+1. Close Minecraft and the launcher. In a new folder outside every launcher directory, make two empty folders named `before` and `after`. **Copy** the old pack's `mods/` and `config/` into `before/` as ordinary independent files. Copy those folders into `after/` too. Avoid links, junctions, shared folders and hardlinked clones. Leave saves and accounts out.
+2. Change only `after/`: apply the JAR replacements, additions, removals and config changes for one actual intended update. Alternatively copy those folders from a separately installed newer pack release into an empty `after/`. Record the expected changes privately before scanning. If you only have mods, the run is still useful; mention that configs were omitted, since that can hide overrides.
+3. From the repository root, use Python 3.11+ in an environment where you installed this checkout with `python -m pip install .`. Replace the sample paths below with the **copies**. The kit accepts the game directory or its literal `mods` subfolder (and includes sibling config in either case).
+
+```sh
+python tools/real_pack.py "trial/before" "trial/after"
+```
+
+4. Supply known runtime versions to cut down on unknowns: append `--before-runtime MC LOADER JAVA --after-runtime MC LOADER JAVA`, replacing each word with the version for that copy or `?` (quote `"?"` in a shell). Use `--side server` for a dedicated server. If you actually launched a separately configured disposable updated instance, append `--launch passed` or `--launch crashed`. Otherwise keep the default `untested`. Never point your live launcher profile at the test. If testing a launch, use a fresh test world.
+5. Review the short output. For details locally, run `python -m packdelta "trial/before" "trial/after"` with the corresponding individual runtime flags from the README. Compare it with your expected changes. Paste only the kit summary and one sentence like “expected one update, saw a removal and an addition” or “counts matched; I would paste the updated list into our release notes.” Say if the time felt slow. Keep raw reports and crash logs local. If Python exits abruptly, report the last completed line and whether you interrupted it.
+
+**Reading the summary.** Mod counts are observed metadata candidates, including side-inactive entries; nested entries get their own count. Changes group by mod ID. Unknowns and notes describe the updated instance. The script times each scan, comparison including dependency checks, and rendering with a monotonic clock. The slowest stage is relative to this run; disk caching can change it. It reads the copies and generates HTML in memory. Exit 0 means the kit finished producing measurements even if it found dependency errors. Exit 2 indicates a kit/input failure. Minecraft launch status comes from you.
+
+**Regression evidence.** The test fixture reduces two inspected Fabric API releases to the observed parent versions and one unchanged nested module version. The test substitutes fictional IDs and paths and builds metadata-only ZIPs. They exercise the one-note behavior without distributing mod code. [Earlier archive checks](VALIDATION.md). Once a field run reveals a discrepancy, use aliases and the smallest before/after metadata that reproduces it, record expected versus actual, and test the fix. Aggregate counts alone cannot establish why a particular dependency failed.
+
+**Two exercises.** Predict the parent update count if its version changes and the bundled library stays byte-identical (one). Predict the launch status after a scan with zero errors and no manual launch (untested).
