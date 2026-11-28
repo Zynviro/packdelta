@@ -34,6 +34,31 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(output)["mods"][0]["subject"], "example")
 
+    def test_markdown_groups_shared_child_by_physical_parent(self):
+        entry = "lib.jar"
+        for root, version in ((self.old, "1"), (self.new, "2")):
+            for parent in ("alpha", "bravo"):
+                child = jar_bytes("shared", version if parent == "alpha" else "1", name="Shared Library")
+                write_mod(root, parent + version + ".jar", identity=parent, name=parent.title(),
+                          version=version, jars=[{"file": entry}], files={entry: child})
+        _, public, _ = self.run_cli("--format", "markdown")
+        self.assertIn("- Alpha 1 → 2", public)
+        self.assertNotIn("Shared Library", public)
+        _, detailed, _ = self.run_cli("--format", "markdown", "--verbose")
+        self.assertIn("- Alpha 1 → 2\n  - Updated bundled: Shared Library 1 → 2\n- Bravo", detailed)
+
+    def test_markdown_sections_names_configs_and_findings(self):
+        write_mod(self.old, identity="retired", name="Retired Helper", depends={"gone": "*"})
+        write_mod(self.new, identity="fresh", recommends={"optional": "*"})
+        (self.new / "config" / "options.json").write_text("secret setting")
+        _, output, _ = self.run_cli("--format", "markdown")
+        for fragment in ("## Added\n\n- fresh", "## Removed\n\n- Retired Helper", "## Updated",
+                         "## Config files changed\n\n- added: config/options.json", "## Heads up",
+                         "Warning", "optional", "Maintainer notes"):
+            self.assertIn(fragment, output)
+        self.assertNotIn("secret setting", output)
+        self.assertNotIn("gone", output)
+
     def test_exit_codes(self):
         write_mod(self.new, depends={"library": "*"})
         self.assertEqual(self.run_cli()[0], 1)

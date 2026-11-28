@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import __version__
 from .compare import compare
+from .markdown import render_markdown
 from .render import counts, render_html, render_json, render_text, visible
 from .scan import scan
 
@@ -19,7 +20,8 @@ def parser() -> argparse.ArgumentParser:
     for prefix in ("old", "new"):
         for name in ("minecraft", "loader", "java"):
             result.add_argument(f"--{prefix}-{name}", help=f"{prefix} instance's {name} version; otherwise unknown")
-    result.add_argument("--format", choices=("text", "json", "html"), default="text")
+    result.add_argument("--format", choices=("text", "json", "html", "markdown"), default="text")
+    result.add_argument("--verbose", action="store_true", help="show changed bundled mods under their parent in Markdown")
     result.add_argument("--output", type=Path, help="write a report outside both input folders (default: stdout)")
     result.add_argument("--force", action="store_true", help="replace an existing report file")
     result.add_argument("--strict", action="store_true", help="exit 3 for unknown checks when no errors exist; notes do not fail")
@@ -59,7 +61,10 @@ def main(argv: list[str] | None = None) -> int:
                        if (value := getattr(args, f"{prefix}_{flag}")) is not None}
             snapshots.append(scan(root, args.side, runtime))
         report = compare(*snapshots)
-        content = {"text": render_text, "json": render_json, "html": render_html}[args.format](report)
+        if args.format == "markdown":
+            content = render_markdown(report, verbose=args.verbose)
+        else:
+            content = {"text": render_text, "json": render_json, "html": render_html}[args.format](report)
         if args.output:
             _write(destination, content, args.force)
             print(f"Wrote {visible(destination)}", file=sys.stderr)
