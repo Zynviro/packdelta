@@ -19,8 +19,13 @@ Use the generated sample folders so your recording contains no personal paths, s
    ```
 
 6. Show the summary, requirement change, and finding. Keep the recording under 30 seconds. Add a caption: "Synthetic example; checks declared metadata, not all runtime conflicts."
-7. Export a GIF to `docs/demo.gif` and replace the README screenshot with `![PackDelta demo](docs/demo.gif)`. Keep it small enough to load quickly.
+7. To reproduce the README media from a reviewed report, install the optional recording tools and run:
 
-The demo's exit code 1 is intentional. It is the useful result being demonstrated, not a broken installation.
+   ```sh
+   python -m pip install pillow playwright
+   python tools/record_report.py report.html preview
+   ```
 
-The repository includes actual Chrome screenshots at 1280 px and 390 px viewport widths: `demo-desktop.png` and `demo-mobile.png`. The mod table scrolls horizontally on narrow screens; the page itself does not. No GIF recording is supplied. The separately supplied `packdelta-demo.html`, JSON, and text reports come from the same synthetic example.
+   Google Chrome must be installed. Inspect the PNG and GIF before replacing the README assets in `docs/media/`. Update the caption if you use a different pack.
+
+The README media uses two released Fabric API archives. The generated example above is synthetic and intentionally exits with code 1.

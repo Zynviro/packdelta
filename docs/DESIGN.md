@@ -1,6 +1,6 @@
 # Design
 
-PackDelta reads two local instances into snapshots, compares them, and renders one report as text, JSON, or standalone HTML. It never executes mod code.
+PackDelta reads two local instances into snapshots, compares them, and renders one report as text, JSON, Markdown, or standalone HTML. It never executes mod code.
 
 ## Inventory
 

@@ -26,14 +26,8 @@ On Linux/macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
 
 Do not open an issue claiming that every report warning is a runtime crash. Include the distinction between a declared metadata requirement and what actually happens in Fabric Loader.
 
-## Starter issue ideas
+## Starter issues
 
-These are suggestions, not already-created GitHub issues. Label an issue `good first issue` only after its scope and reproduction are clear.
-
-1. **Show file sizes alongside changed JAR hashes.** Store observed sizes, render a before/after size change, and cover renamed and nested archives. Do not infer performance from file size.
-2. **Add a `--fail-on-warning` option.** Preserve existing defaults, define precedence with errors and unknowns, and test all combinations.
-3. **Add JSON schema documentation.** Describe every field in schema version 1 and validate an example in a test without changing runtime dependencies.
-4. **Add an empty-instance demo.** Show how disabled `.jar.disabled` files differ from enabled `.jar` files; add a regression test for ignored disabled files.
-5. **Improve long-path HTML readability.** Add a real narrow-screen reproduction and CSS fix without hiding dependency evidence.
+Pick a scoped idea from [the contributor backlog](docs/ISSUES.md) and check for an existing issue before starting.
 
 By contributing, you agree your contribution is distributed under the repository's MIT license.

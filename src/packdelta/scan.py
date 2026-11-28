@@ -33,7 +33,21 @@ def _object(pairs: list[tuple]) -> dict:
 
 
 def _metadata(raw: bytes) -> dict:
-    data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_object)
+    source = raw.decode("utf-8-sig")
+    try:
+        data = json.loads(source, object_pairs_hook=_object)
+    except json.JSONDecodeError as exc:
+        if not exc.msg.startswith("Invalid control character"):
+            raise
+        # Some released metadata uses literal line breaks in its description.
+        # Reparse strictly after escaping only that string's raw line breaks.
+        pattern = r'"description"\s*:\s*"((?:[^"\\]|\\.)*)"'
+        def escape_lines(match):
+            start = match.start(1) - match.start()
+            value = match[1].replace("\r", "\\r").replace("\n", "\\n")
+            return match[0][:start] + value + '"'
+        source = re.sub(pattern, escape_lines, source)
+        data = json.loads(source, object_pairs_hook=_object)
     if not isinstance(data, dict) or type(data.get("schemaVersion")) is not int or data["schemaVersion"] != 1:
         raise ValueError("only fabric.mod.json schemaVersion 1 is supported")
     if not isinstance(data.get("id"), str) or not MOD_ID.fullmatch(data["id"]):
