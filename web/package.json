@@ -1,0 +1,1 @@
+{"name":"packdelta-pages","private":true,"scripts":{"build":"python build.py"},"dependencies":{"pyodide":"0.27.7"}}

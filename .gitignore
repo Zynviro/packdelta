@@ -16,3 +16,15 @@ comparison.html
 comparison.json
 .env
 .env.*
+node_modules/
+
+# Local pack inputs and generated trial outputs
+*.jar
+*.mrpack
+.minecraft/
+trial.md
+trial-details.md
+release-assets/
+.pypirc
+*.pem
+*.key
