@@ -22,7 +22,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--format", choices=("text", "json", "html"), default="text")
     result.add_argument("--output", type=Path, help="write a report outside both input folders (default: stdout)")
     result.add_argument("--force", action="store_true", help="replace an existing report file")
-    result.add_argument("--strict", action="store_true", help="exit 3 for unknown checks when no errors exist")
+    result.add_argument("--strict", action="store_true", help="exit 3 for unknown checks when no errors exist; notes do not fail")
     return result
 
 

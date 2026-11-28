@@ -78,6 +78,6 @@ def compare(old: Snapshot, new: Snapshot) -> Report:
     for key, finding in current.items():
         findings.append({**asdict(finding), "status": "existing" if key in previous else "new"})
     for key, finding in previous.items():
-        if key not in current:
+        if key not in current and finding.severity != "note":
             findings.append({**asdict(finding), "status": "no-longer-reported"})
-    return Report(1, __version__, new.side, old, new, mods, configs, findings)
+    return Report(2, __version__, new.side, old, new, mods, configs, findings)

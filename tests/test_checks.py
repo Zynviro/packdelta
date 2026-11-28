@@ -59,7 +59,7 @@ class CheckTests(unittest.TestCase):
         nested = jar_bytes("library", "2.0", depends={"absent": "*"})
         write_mod(self.root, depends={"library": "*"}, jars=[{"file": "lib.jar"}], files={"lib.jar": nested})
         findings = self.findings()
-        self.assertTrue(all(finding.severity == "unknown" for finding in findings))
+        self.assertEqual({finding.severity for finding in findings}, {"note", "unknown"})
         self.assertFalse(any(finding.code == "missing-dependency" for finding in findings))
 
     def test_duplicate_top_level_ids(self):

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from packdelta.compare import compare
 from packdelta.scan import scan
-from tests.helpers import instance, write_mod
+from tests.helpers import instance, jar_bytes, write_mod
 
 
 class CompareTests(unittest.TestCase):
@@ -61,3 +61,16 @@ class CompareTests(unittest.TestCase):
             (self.new / "config" / name).write_text("new")
         changes = {change.subject: change.kind for change in self.report().configs}
         self.assertEqual(changes, {"config/added.cfg": "added", "config/changed.cfg": "changed", "config/removed.cfg": "removed"})
+
+    def test_nested_note_shown_once_when_candidate_count_changes(self):
+        write_mod(self.old, jars=[{"file": "one.jar"}], files={"one.jar": jar_bytes("library")})
+        write_mod(self.new, jars=[{"file": "one.jar"}, {"file": "two.jar"}], files={"one.jar": jar_bytes("library"), "two.jar": jar_bytes("second")})
+        findings = [item for item in self.report().findings if item["code"] == "nested-resolution"]
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["severity"], "note")
+        self.assertIn("2 active", findings[0]["evidence"])
+
+    def test_old_context_note_is_not_a_resolved_problem(self):
+        write_mod(self.old, jars=[{"file": "one.jar"}], files={"one.jar": jar_bytes("library")})
+        write_mod(self.new)
+        self.assertFalse(any(item["code"] == "nested-resolution" for item in self.report().findings))

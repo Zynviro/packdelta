@@ -15,7 +15,7 @@ The included example uses fictional, metadata-only JARs. They are not playable m
 ```text
 PackDelta 0.1.0 | client review
 2 mod changes | 1 config changes
-New instance: 1 error, 1 warning, 0 unknown
+New instance: 1 error, 1 warning, 0 unknown, 0 note
 
 [updated] maptools
   depends.librarycore: ">=2.0" -> ">=3.0"
@@ -94,7 +94,7 @@ Existing report files require `--force`. Report paths must be outside both input
 - Findings newly reported, still present, or no longer reported compared with the old instance.
 - Unknown results for skipped files, unsupported checks, or missing context.
 
-The JSON includes full observed mod inventories, relative archive paths, hashes, runtime inputs, and completeness flags. It has `schema_version: 1`. HTML is standalone, escaped, and contains no JavaScript or external assets.
+The JSON includes full observed mod inventories, relative archive paths, hashes, runtime inputs, and completeness flags. It has `schema_version: 2`: findings now support a separate `note` severity, and summaries include a `note` count. HTML is standalone, escaped, and contains no JavaScript or external assets.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -103,7 +103,7 @@ The JSON includes full observed mod inventories, relative archive paths, hashes,
 | `2` | Invalid arguments, unreadable instance directory, or report-write failure |
 | `3` | `--strict` was requested and unknown findings remain, with no errors |
 
-A zero exit code is **not** a guarantee that Minecraft will launch. `--strict` checks unknown findings, not every warning, and only the new instance determines exit status.
+A zero exit code is **not** a guarantee that Minecraft will launch. `--strict` checks unknown findings, not every warning, and only the new instance determines exit status. Informational notes never fail strict mode; concrete unresolved dependencies, unreadable input, and unsupported checks still do.
 
 ## How it works
 
@@ -120,7 +120,7 @@ Read the [design notes](docs/DESIGN.md) for implementation details. [Validation 
 - Fabric metadata schema 1 only. Forge, NeoForge, Quilt-only metadata, `.mrpack` manifests, modpack downloading, and launcher profile discovery are not implemented.
 - Numeric core versions, including prereleases, support `=`, `>`, `>=`, `<`, `<=`, `~`, `^`, trailing numeric wildcards such as `1.21.x`, AND terms separated by spaces, and OR arrays. Build metadata is ignored for comparison. Fabric's `^0.2` accepts `0.8`; npm semantics would differ.
 - Prerelease identifiers use Fabric ordering: numeric identifiers compare numerically, numeric sorts below text, and releases sort after their own prereleases. Build metadata is ignored. Empty prerelease boundaries such as `>=1.21- <1.21.2-` are supported. Opaque versions, invalid syntax, and Minecraft snapshot normalization remain limited; see [version matching](docs/VERSIONS.md) for examples and exact unknown cases.
-- Nested JARs are candidates, not necessarily selected mods. Their own dependency checks and references requiring their selection remain unknown. Real Fabric API packs will commonly have this unknown finding.
+- Nested JARs are candidates, not necessarily selected mods. A single informational note explains that their own dependencies and selection are not evaluated. Merely containing bundled mods does not fail `--strict`. A specific top-level dependency that needs bundled candidate selection still produces an unknown finding and fails strict mode.
 - If dependency overrides exist or their absence cannot be established, all dependency checks are skipped. Changes and duplicate top-level IDs are still reported.
 - An incomplete inventory cannot establish a missing mod or removal. Such changes are labeled `not-observed`/`newly-observed` where appropriate.
 - Runtime crashes, Mixin interactions, Java bytecode compatibility, dependency solving, and world compatibility are outside scope. A changed finding disappearing does not prove a fix.

@@ -11,7 +11,7 @@ from packdelta.cli import main
 from packdelta.compare import compare
 from packdelta.render import render_html, render_json, render_text
 from packdelta.scan import scan
-from tests.helpers import instance, write_mod
+from tests.helpers import instance, jar_bytes, write_mod
 
 
 class CliTests(unittest.TestCase):
@@ -82,3 +82,30 @@ class CliTests(unittest.TestCase):
             code = main([str(self.root / "missing"), str(self.new)])
         self.assertEqual(code, 2)
         self.assertNotIn("Traceback", errors.getvalue())
+
+    def test_nested_context_note_does_not_fail_strict(self):
+        write_mod(self.new, jars=[{"file": "lib.jar"}], files={"lib.jar": jar_bytes("library")})
+        code, output, _ = self.run_cli("--strict", "--format", "json")
+        result = json.loads(output)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["summary"], {"error": 0, "warning": 0, "unknown": 0, "note": 1})
+        self.assertEqual(result["schema_version"], 2)
+
+    def test_concrete_nested_dependency_still_fails_strict(self):
+        write_mod(self.new, depends={"library": "*"}, jars=[{"file": "lib.jar"}], files={"lib.jar": jar_bytes("library")})
+        code, output, _ = self.run_cli("--strict", "--format", "json")
+        self.assertEqual(code, 3)
+        self.assertEqual(json.loads(output)["summary"]["unknown"], 1)
+
+    def test_incomplete_inventory_still_fails_strict(self):
+        (self.new / "mods" / "corrupt.jar").write_bytes(b"corrupt")
+        self.assertEqual(self.run_cli("--strict")[0], 3)
+
+    def test_unsupported_version_still_fails_strict(self):
+        write_mod(self.new, depends={"library": ">=1.0"})
+        write_mod(self.new, "lib.jar", identity="library", version="snapshot")
+        self.assertEqual(self.run_cli("--strict")[0], 3)
+
+    def test_errors_take_priority_over_notes_and_unknowns(self):
+        write_mod(self.new, depends={"absent": "*", "minecraft": "*"}, jars=[{"file": "lib.jar"}], files={"lib.jar": jar_bytes("library")})
+        self.assertEqual(self.run_cli("--strict")[0], 1)

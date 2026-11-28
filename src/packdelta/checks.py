@@ -22,7 +22,7 @@ def check(snapshot: Snapshot) -> list[Finding]:
 
     nested = [mod for mod in active if mod.nested]
     if nested:
-        findings.append(Finding("unknown", "nested-resolution", "bundled mods",
+        findings.append(Finding("note", "nested-resolution", "bundled mods",
                                 "Bundled candidates are inventoried, but their selection and own dependencies require Fabric Loader.",
                                 f"{len(nested)} active nested candidates"))
     if snapshot.overrides:

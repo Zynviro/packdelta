@@ -19,3 +19,5 @@ PackDelta reads two local instances into snapshots, compares them, and renders o
 ## Boundaries
 
 This is a metadata reviewer, not Fabric Loader's resolver or a runtime crash detector. Unknown results preserve uncertainty rather than silently passing unsupported checks. Tests use small generated archives, so they do not require Minecraft or a network connection. See the README for supported predicates, resource limits, and exit codes.
+
+The general bundled-mod limitation is an informational `note`, emitted once for the new instance. Historical context notes are not presented as resolved problems. Concrete unresolved dependencies remain `unknown`. Notes are counted separately and never change exit status. JSON schema version 2 makes the added severity and summary field explicit for consumers.

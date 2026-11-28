@@ -20,7 +20,7 @@ def current_findings(report: Report) -> list[dict]:
 
 def counts(report: Report) -> dict[str, int]:
     current = current_findings(report)
-    return {level: sum(item["severity"] == level for item in current) for level in ("error", "warning", "unknown")}
+    return {level: sum(item["severity"] == level for item in current) for level in ("error", "warning", "unknown", "note")}
 
 
 def render_json(report: Report) -> str:
@@ -87,18 +87,19 @@ def render_html(report: Report) -> str:
 header {{border-bottom:1px solid #354251;padding-bottom:28px}} .eyebrow {{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#adc0d4}}
 h1 {{font-size:clamp(36px,6vw,64px);letter-spacing:-.05em;margin:12px 0}} h2 {{font-size:22px;margin:36px 0 18px}}
 h3 {{margin:8px 0;font-size:18px}} p {{line-height:1.6;color:#b8c7d8}} .accent {{color:#99e1b0}}
-.metrics {{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}}
+.metrics {{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}}
 .metric {{background:#19232e;border:1px solid #354251;border-top:3px solid;padding:20px;border-radius:8px}}
 .metric strong {{display:block;font-size:36px;color:#fff}} .metric span {{text-transform:uppercase;font-size:12px;letter-spacing:.1em}}
-.error {{border-color:#f28b82}} .warning {{border-color:#edc16e}} .unknown {{border-color:#8ab4f8}}
+.error {{border-color:#f28b82}} .warning {{border-color:#edc16e}} .unknown {{border-color:#8ab4f8}} .note {{border-color:#93a5b7}}
 .table-wrap {{overflow:auto;border:1px solid #354251;border-radius:8px}} table {{border-collapse:collapse;width:100%;min-width:620px;table-layout:fixed}}
 th,td {{padding:18px;text-align:left;vertical-align:top;border-bottom:1px solid #354251;overflow-wrap:anywhere;font-size:14px}}
 th {{background:#19232e;color:#adc0d4;font-weight:500}} td b {{display:block;margin-top:10px}} ul {{padding-left:20px;line-height:1.65}}
 .tag {{display:inline-block;background:#273645;color:#c7d7e8;padding:3px 7px;border-radius:4px;font-size:11px;margin:0 8px 4px 0}}
 .finding {{padding:20px;background:#19232e;border-left:3px solid;margin:12px 0;border-radius:0 8px 8px 0;overflow-wrap:anywhere}}
 .finding.error {{border-left-color:#f28b82}} .finding.warning {{border-left-color:#edc16e}} .finding.unknown {{border-left-color:#8ab4f8}}
+.finding.note {{border-left-color:#93a5b7}}
 code {{font-family:ui-monospace,monospace;font-size:12px;color:#c7d7e8}} footer {{margin-top:40px;padding-top:20px;border-top:1px solid #354251}}
-@media(max-width:600px) {{main {{padding:24px 16px}} .metrics {{gap:8px}} .metric {{padding:14px}}}}
+@media(max-width:600px) {{main {{padding:24px 16px}} .metrics {{grid-template-columns:repeat(2,1fr);gap:8px}} .metric {{padding:14px}}}}
 @media print {{:root {{color-scheme:light;color:#111;background:white}} p,code,.eyebrow {{color:#333}} .metric,th,.finding {{background:#f4f4f4}} .metric strong {{color:#111}}}}
 </style></head><body><main>
 <header><div class="eyebrow">PACKDELTA / {escape(report.packdelta_version)} / {escape(report.side)}</div>
