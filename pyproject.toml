@@ -1,14 +1,14 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "packdelta"
-version = "0.2.0"
+version = "0.3.0a1"
 description = "Compare Fabric instances and review declared compatibility problems offline."
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Zynviro"}]
 dependencies = []
 classifiers = [
@@ -23,3 +23,7 @@ packdelta = "packdelta.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.urls]
+Repository = "https://github.com/Zynviro/packdelta"
+Issues = "https://github.com/Zynviro/packdelta/issues"
