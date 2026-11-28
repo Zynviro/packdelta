@@ -33,19 +33,17 @@ From the repository folder, in PowerShell:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "setuptools>=68" wheel
-.\.venv\Scripts\python.exe -m pip install --no-build-isolation .
+.\.venv\Scripts\python.exe -m pip install .
 .\.venv\Scripts\packdelta.exe --version
 ```
 
-The first install command downloads build tools. PackDelta itself works offline. No shell activation is required.
+Pip creates an isolated build environment and downloads the required build tools automatically. PackDelta itself works offline after installation. No shell activation is required.
 
 Linux/macOS equivalent (included in CI, not locally tested on those operating systems):
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install 'setuptools>=68' wheel
-.venv/bin/python -m pip install --no-build-isolation .
+.venv/bin/python -m pip install .
 .venv/bin/packdelta --version
 ```
 
@@ -149,7 +147,7 @@ Run tests from the repository folder after installing the package:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
 ```
 
-For development, use `pip install --no-build-isolation -e .` with your virtual environment's Python. Please include a small metadata-only reproduction when reporting a bug, rather than uploading an entire modpack. See [CONTRIBUTING.md](CONTRIBUTING.md).
+For development, use `pip install -e .` with your virtual environment's Python. Please include a small metadata-only reproduction when reporting a bug, rather than uploading an entire modpack. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 MIT licensed. Not affiliated with Mojang, Microsoft, or FabricMC.
 
