@@ -7,6 +7,7 @@ from pathlib import Path
 from . import __version__
 from .compare import compare
 from .markdown import render_markdown
+from .launchers import locate
 from .render import counts, render_html, render_json, render_text, visible
 from .scan import scan
 
@@ -59,7 +60,8 @@ def main(argv: list[str] | None = None) -> int:
         for prefix, root in zip(("old", "new"), roots):
             runtime = {identity: value for flag, identity in (("minecraft", "minecraft"), ("loader", "fabricloader"), ("java", "java"))
                        if (value := getattr(args, f"{prefix}_{flag}")) is not None}
-            snapshots.append(scan(root, args.side, runtime))
+            game, detected = locate(root)
+            snapshots.append(scan(game, args.side, detected | runtime))
         report = compare(*snapshots)
         if args.format == "markdown":
             content = render_markdown(report, verbose=args.verbose)
